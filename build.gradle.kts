@@ -4,3 +4,13 @@ plugins {
     alias(libs.plugins.kotlin.android) apply false
     alias(libs.plugins.kotlin.ksp) apply false
 }
+
+// Move build directories outside OneDrive to prevent Windows/OneDrive file locking errors
+val localBuildRoot: String = System.getenv("LOCALAPPDATA")
+    ?: System.getProperty("java.io.tmpdir")
+
+layout.buildDirectory.set(file("$localBuildRoot/AndroidBuilds/${rootProject.name}/root"))
+
+subprojects {
+    layout.buildDirectory.set(file("$localBuildRoot/AndroidBuilds/${rootProject.name}/${project.name}"))
+}

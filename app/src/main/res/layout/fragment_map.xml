@@ -116,7 +116,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:layout_marginBottom="4dp">
 
             <View
                 android:layout_width="10dp"
@@ -128,6 +129,26 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:text="Vazamento"
+                android:textColor="@color/sw_text_secondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:background="@color/sw_marker_cyan" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Outro"
                 android:textColor="@color/sw_text_secondary"
                 android:textSize="11sp" />
         </LinearLayout>

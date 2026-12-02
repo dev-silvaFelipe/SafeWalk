@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.ColorRes
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.DrawableCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
@@ -146,8 +147,13 @@ class MapsFragment : Fragment(R.layout.fragment_map) {
                 title = alerta.titulo
                 snippet = alerta.descricao
                 setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
-                icon = icon?.mutate()?.apply {
-                    setTint(ContextCompat.getColor(requireContext(), corDoMarcador(alerta.tipo)))
+                icon = requireNotNull(
+                    ContextCompat.getDrawable(requireContext(), R.drawable.ic_alert_marker)
+                ).mutate().apply {
+                    DrawableCompat.setTint(
+                        this,
+                        ContextCompat.getColor(requireContext(), corDoMarcador(alerta.tipo))
+                    )
                 }
                 setOnMarkerClickListener { _, _ ->
                     abrirDetalheAlerta(alerta.id)
